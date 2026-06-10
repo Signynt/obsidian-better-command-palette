@@ -264,7 +264,7 @@ class BetterCommandPaletteModal extends SuggestModal<Match> implements UnsafeSug
     }
 
     updateTitleText () {
-        if (this.plugin.settings.showPluginName) {
+        if (this.plugin.settings.showCommandPaletteTitle) {
             this.modalTitleEl.setText(this.currentAdapter.getTitleText());
         } else {
             this.modalTitleEl.setText('');

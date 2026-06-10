@@ -7,6 +7,7 @@ import { SettingsCommandSuggestModal } from './utils';
 
 export interface BetterCommandPalettePluginSettings {
     closeWithBackspace: boolean,
+    showCommandPaletteTitle: boolean,
     showPluginName: boolean,
     fileSearchPrefix: string,
     tagSearchPrefix: string,
@@ -31,6 +32,7 @@ export interface BetterCommandPalettePluginSettings {
 
 export const DEFAULT_SETTINGS: BetterCommandPalettePluginSettings = {
     closeWithBackspace: true,
+    showCommandPaletteTitle: true,
     showPluginName: true,
     fileSearchPrefix: '/',
     tagSearchPrefix: '#',
@@ -85,8 +87,16 @@ export class BetterCommandPaletteSettingTab extends PluginSettingTab {
             }));
 
         new Setting(containerEl)
+            .setName('Show Command Palette Title')
+            .setDesc('Show the Better Command Palette title at the top of the palette')
+            .addToggle((t) => t.setValue(settings.showCommandPaletteTitle).onChange(async (val) => {
+                settings.showCommandPaletteTitle = val;
+                await this.plugin.saveSettings();
+            }));
+
+        new Setting(containerEl)
             .setName('Show Plugin Name')
-            .setDesc('Show the plugin name in the command palette')
+            .setDesc('Show the plugin name below each command')
             .addToggle((t) => t.setValue(settings.showPluginName).onChange(async (val) => {
                 settings.showPluginName = val;
                 await this.plugin.saveSettings();

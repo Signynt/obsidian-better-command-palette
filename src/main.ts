@@ -124,7 +124,14 @@ export default class BetterCommandPalettePlugin extends Plugin {
     }
 
     async loadSettings() {
-        this.settings = { ...DEFAULT_SETTINGS, ...await this.loadData() };
+        const savedSettings = await this.loadData();
+
+        this.settings = { ...DEFAULT_SETTINGS, ...savedSettings };
+
+        if (savedSettings?.showCommandPaletteTitle === undefined && savedSettings?.showPluginName !== undefined) {
+            this.settings.showCommandPaletteTitle = savedSettings.showPluginName;
+        }
+
         this.loadMacroCommands();
     }
 
